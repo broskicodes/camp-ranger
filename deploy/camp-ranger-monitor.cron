@@ -1,0 +1,8 @@
+# Install this on a host whose timezone is America/Los_Angeles:
+#   sudo timedatectl set-timezone America/Los_Angeles
+#
+# The first run catches the morning release window, then later runs check
+# cancellation changes every four hours.
+# Replace /usr/local/bin/uv with the output of `command -v uv` on the host.
+58 7 * * * . /etc/camp-ranger.env && cd /opt/camp_ranger && /usr/local/bin/uv run camp-ranger-monitor >> /opt/camp_ranger/state/camp-ranger-monitor.log 2>&1
+2 8,12,16,20 * * * . /etc/camp-ranger.env && cd /opt/camp_ranger && /usr/local/bin/uv run camp-ranger-monitor >> /opt/camp_ranger/state/camp-ranger-monitor.log 2>&1
